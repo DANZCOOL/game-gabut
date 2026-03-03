@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>game simulator seru</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#fff;
+  overflow:hidden;
+  font-family:Impact,Arial Black,sans-serif;
+  animation:bgflash .12s infinite;
+}
+
+@keyframes bgflash{
+  0%{background:#000}
+  25%{background:#f00}
+  50%{background:#fff}
+  75%{background:#000}
+  100%{background:#f00}
+}
+
+/* ===== MENU ===== */
+#menu{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+  z-index:9999;
+}
+#menu h1{
+  font-size:8vw;
+}
+#play{
+  padding:20px 60px;
+  font-size:8vw;
+  background:#0f0;
+  border:none;
+}
+
+/* ===== CHAOS ===== */
+#chaos{display:none}
+
+/* muka ala virus windows */
+.face{
+  position:absolute;
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  filter:grayscale(1) contrast(2);
+  animation:flash .1s infinite, shake .07s infinite;
+}
+@keyframes flash{
+  0%{opacity:0}
+  50%{opacity:1}
+  100%{opacity:0}
+}
+@keyframes shake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(8px,-8px)}
+  50%{transform:translate(-8px,8px)}
+  75%{transform:translate(8px,8px)}
+  100%{transform:translate(-8px,-8px)}
+}
+
+/* YOU ARE IDIOT spam */
+.idiot{
+  position:absolute;
+  font-size:6vw;
+  color:red;
+  animation:flicker .1s infinite;
+}
+@keyframes flicker{
+  0%{opacity:0}
+  50%{opacity:1}
+  100%{opacity:0}
+}
+
+/* HAHAHA brutal tengah */
+.haha{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:13vw;
+  color:#fff;
+  transform:rotate(-15deg);
+  animation:zoom .12s infinite;
+  pointer-events:none;
+}
+@keyframes zoom{
+  0%{transform:scale(1) rotate(-15deg)}
+  50%{transform:scale(1.4) rotate(15deg)}
+  100%{transform:scale(1) rotate(-15deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+  <h1>game simulator</h1>
+  <button id="play">PLAY</button>
+</div>
+
+<div id="chaos"></div>
+
+<audio id="sound" src="idiot.mp3" loop></audio>
+
+<script>
+const play=document.getElementById("play");
+const menu=document.getElementById("menu");
+const chaos=document.getElementById("chaos");
+const sound=document.getElementById("sound");
+
+play.onclick=()=>{
+  menu.style.display="none";
+  chaos.style.display="block";
+  sound.play();
+
+  // muka spam
+  for(let i=0;i<150;i++){
+    const f=document.createElement("img");
+    f.src="face.jpg";
+    f.className="face";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    chaos.appendChild(f);
+  }
+
+  // YOU ARE IDIOT
+  for(let i=0;i<50;i++){
+    const t=document.createElement("div");
+    t.className="idiot";
+    t.innerText="YOU ARE IDIOT";
+    t.style.left=Math.random()*100+"vw";
+    t.style.top=Math.random()*100+"vh";
+    chaos.appendChild(t);
+  }
+
+  // HAHAHA
+  const h=document.createElement("div");
+  h.className="haha";
+  h.innerText="HAHAHAHAHAHA";
+  chaos.appendChild(h);
+};
+</script>
+
+</body>
+</html>
